@@ -1,7 +1,5 @@
 <div align="center">
 
-![HandleVault accdial No. 3 Banner](./assets/accdial-banner.svg)
-
 # accdial · No. 3 — Accounting, Finance & Bookkeeping Dial
 
 **Local-first double-wheel pacing dial for period cut-off & closing dates, ledger reconciliation, billing/tax preparation, and financial report sign-off.**
