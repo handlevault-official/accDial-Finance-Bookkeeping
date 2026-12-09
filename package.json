@@ -1,0 +1,17 @@
+{
+  "name": "handlevault-accdial",
+  "version": "1.0.0",
+  "description": "HandleVault No. 3 double-wheel pacing dial for Accounting, Finance & Bookkeeping—cut-off/closing dates, ledger reconciliation, billing/tax prep, and report sign-off.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
