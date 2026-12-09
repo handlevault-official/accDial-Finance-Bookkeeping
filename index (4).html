@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HandleVault · No. 3 Accounting, Finance &amp; Bookkeeping Dial (accdial)</title>
+  <meta name="description" content="HandleVault No. 3 double-wheel pacing dial for Accounting, Finance & Bookkeeping—cut-off/closing dates, ledger reconciliation, billing/tax prep, and report sign-off." />
+  <style>
+    :root {
+      --bg-page: #f4f6f4;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #ebf1ec;
+      --bg-pill: #dce7de;
+      --accent: #3f623a;
+      --accent-hover: #2f4b2b;
+      --accent-soft: #e3eee1;
+      --accent-text: #ffffff;
+      --border-soft: #c5d5c3;
+      --text-main: #182217;
+      --text-muted: #4b5d49;
+      --pointer-color: #b85d52;
+      --tick-major: #3f623a;
+      --tick-minor: #9db39b;
+      --shadow-card: 0 10px 26px -10px rgba(24, 34, 23, 0.08);
+      --shadow-wheel: 0 16px 36px -12px rgba(24, 34, 23, 0.14), inset 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="matcha_vault"] {
+      --bg-page: #f3f6f1;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e8efe4;
+      --bg-pill: #d6e4cf;
+      --accent: #4c6e44;
+      --accent-hover: #3b5634;
+      --accent-soft: #e2eedc;
+      --accent-text: #ffffff;
+      --border-soft: #bfd3b8;
+      --text-main: #172115;
+      --text-muted: #495c46;
+      --pointer-color: #b85d52;
+      --tick-major: #4c6e44;
+      --tick-minor: #9bb394;
+    }
+
+    [data-theme="slate_pro"] {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eef2f6;
+      --bg-pill: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-text: #ffffff;
+      --border-soft: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --pointer-color: #b85d52;
+      --tick-major: #0f766e;
+      --tick-minor: #94a3b8;
+    }
+
+    [data-theme="navy_ops"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e2e8f0;
+      --bg-pill: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #dbeafe;
+      --accent-text: #ffffff;
+      --border-soft: #bfdbfe;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --pointer-color: #b85d52;
+      --tick-major: #1d4ed8;
+      --tick-minor: #93c5fd;
+    }
+
+    [data-theme="amber_ledger"] {
+      --bg-page: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f5f5f4;
+      --bg-pill: #e7e5e4;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --accent-text: #ffffff;
+      --border-soft: #fde68a;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --pointer-color: #b85d52;
+      --tick-major: #b45309;
+      --tick-minor: #fcd34d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .theme-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+    }
+
+    .mode-nav {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .mode-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: max-content;
+      padding: 2px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(24, 34, 23, 0.14);
+    }
+
+    .wheel-card {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mode-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-heading {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sub-options {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 14px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .sub-opt-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sub-opt-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .buffer-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .buffer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .buffer-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .buffer-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(84vw, 336px);
+      height: min(84vw, 336px);
+      margin: 8px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(24, 34, 23, 0.16));
+      transition: transform 0.12s ease;
+    }
+
+    .wheel-pointer.nudge {
+      transform: translateX(-50%) scale(1.16) rotate(-4deg);
+    }
+
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, var(--bg-surface), var(--bg-surface-alt));
+      border: 3px solid var(--border-soft);
+      box-shadow: var(--shadow-wheel);
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform;
+    }
+
+    .wheel-disc:active {
+      cursor: grabbing;
+    }
+
+    .wheel-disc.snapping {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel-inner-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 68%;
+      height: 68%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, var(--bg-surface), var(--bg-pill));
+      border: 2px solid var(--border-soft);
+      box-shadow: inset 0 2px 6px rgba(24, 34, 23, 0.06);
+      z-index: 12;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 102px;
+      height: 102px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 3px solid var(--accent);
+      box-shadow: 0 6px 16px rgba(24, 34, 23, 0.1), inset 0 2px 5px rgba(255, 255, 255, 0.9);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
+    }
+
+    .wheel-hub:active {
+      transform: translate(-50%, -50%) scale(0.93);
+    }
+
+    .wheel-hub.bouncing {
+      animation: hubBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes hubBounce {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      35% { transform: translate(-50%, -50%) scale(1.13) rotate(-6deg); }
+      70% { transform: translate(-50%, -50%) scale(0.96) rotate(4deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    .hub-emoji {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .hub-readout {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .hub-exact-date {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    .hub-hint {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .controls-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      padding: 9px 12px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--bg-pill);
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .anchor-input {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      max-width: 165px;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .anchor-input:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .milestones-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .anchor-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .milestones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .milestone-card {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: cardFadeIn 0.22s ease-out;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0.65; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .milestone-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .milestone-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .milestone-exact {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .milestone-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .brief-box {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brief-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brief-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .brief-pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .pro-note-box {
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pro-note-box p {
+      margin: 0;
+    }
+
+    .kofi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(24, 34, 23, 0.12);
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .kofi-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .kofi-btn:active {
+      transform: scale(0.96);
+    }
+
+    .footer-area {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .footer-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-meta strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body data-theme="matcha_vault">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">📘</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">accdial · No. 3</h1>
+            <span class="brand-tag">HandleVault · Finance</span>
+          </div>
+          <p class="brand-sub">Cut-off/closing · ledger recon · billing/tax prep · report sign-off</p>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="sound-btn" aria-pressed="true" aria-label="Toggle dial tick sound">
+        <span id="soundIcon">🔊</span>
+        <span id="soundText">Soft Tick</span>
+      </button>
+    </header>
+
+    <section class="surface-card theme-strip" aria-label="Surface palette themes">
+      <span class="theme-label">Surface Tone</span>
+      <div id="themeDots" class="theme-dots"></div>
+    </section>
+
+    <nav class="mode-nav" aria-label="Accounting and finance pacing modes">
+      <div id="modeTabs" class="mode-tabs-list"></div>
+    </nav>
+
+    <main class="surface-card wheel-card">
+      <div class="mode-header">
+        <div class="mode-header-top">
+          <div>
+            <h2 id="modeTitle" class="mode-heading">
+              <span id="modeTitleIcon">🔒</span>
+              <span id="modeTitleText">Cut-Off &amp; Period Closing Pacer</span>
+            </h2>
+            <p id="modeDesc" class="mode-desc">Turn the dial to your Target Period Cut-Off / Closing Date</p>
+          </div>
+          <div id="subOptionsBox" class="sub-options"></div>
+        </div>
+
+        <div class="buffer-box">
+          <div class="buffer-top">
+            <label for="bufferSlider">Audit &amp; Review Buffer Shift</label>
+            <span id="bufferBadge" class="buffer-badge">0d buffer</span>
+          </div>
+          <input type="range" id="bufferSlider" class="buffer-slider" min="-7" max="14" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="wheel-wrapper">
+        <div id="wheelPointer" class="wheel-pointer" aria-hidden="true">
+          <svg width="28" height="30" viewBox="0 0 28 30" fill="none">
+            <path d="M14 28L3.5 9C2.2 6.5 4.2 3 7.3 3H20.7C23.8 3 25.8 6.5 24.5 9L14 28Z" fill="var(--pointer-color)" stroke="#ffffff" stroke-width="2.4" />
+            <circle cx="14" cy="9.5" r="2.8" fill="#ffffff" fill-opacity="0.9" />
+          </svg>
+        </div>
+
+        <div id="wheelDisc" class="wheel-disc snapping" role="slider" tabindex="0" aria-label="Spin accounting pacing dial">
+          <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 340 340">
+            <circle cx="170" cy="170" r="144" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <circle cx="170" cy="170" r="112" fill="none" stroke="var(--border-soft)" stroke-width="1" opacity="0.75" />
+            <g id="wheelMarks"></g>
+          </svg>
+        </div>
+
+        <div id="wheelInnerRing" class="wheel-inner-ring" title="Drag inner ring to shift buffer days">
+          <svg id="innerRingSvg" class="wheel-svg" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="104" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 5" opacity="0.55" />
+            <g id="innerRingMarks"></g>
+          </svg>
+        </div>
+
+        <button type="button" id="wheelHubBtn" class="wheel-hub" title="Tap center hub to step +1" aria-label="Step dial forward by one increment">
+          <span id="hubEmoji" class="hub-emoji">🔒</span>
+          <span id="hubReadout" class="hub-readout">Dec 31</span>
+          <span id="hubExactDate" class="hub-exact-date">2026-12-31</span>
+          <span class="hub-hint">Tap +1</span>
+        </button>
+      </div>
+
+      <div class="controls-box">
+        <div class="step-row">
+          <button type="button" id="prevStepBtn" class="step-btn">◀ <span id="prevStepLabel">-1 Day</span></button>
+          <input type="date" id="dateInput" class="anchor-input" aria-label="Anchor date" />
+          <button type="button" id="nextStepBtn" class="step-btn"><span id="nextStepLabel">+1 Day</span> ▶</button>
+        </div>
+        <div class="helper-row">
+          <span>Outer stage dial + inner checkpoint dates + buffer shift</span>
+          <button type="button" id="resetAnchorBtn" class="reset-btn">Reset Anchor</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="milestones-section" aria-label="Accounting pacing checkpoints">
+      <div class="section-header-row">
+        <h3 class="section-label">Pacing Checkpoints</h3>
+        <span id="anchorBadge" class="anchor-pill">Anchor: Dec 31 · 2026-12-31 (0d)</span>
+      </div>
+
+      <div id="milestonesGrid" class="milestones-grid"></div>
+
+      <div class="surface-card brief-box">
+        <div class="brief-header">
+          <h4 class="brief-title">Close &amp; Sign-Off Brief</h4>
+          <button type="button" id="copyBriefBtn" class="copy-btn">Copy Brief</button>
+        </div>
+        <pre id="briefText" class="brief-pre"></pre>
+      </div>
+
+      <div class="surface-card pro-note-box">
+        <span id="tipEmoji" style="font-size: 16px; line-height: 1.2;" aria-hidden="true">📌</span>
+        <p id="tipText">Freeze cut-off entries early so adjustments and variance notes do not crowd final sign-off.</p>
+      </div>
+    </section>
+
+    <footer class="footer-area">
+      <a href="https://ko-fi.com/handlevault" target="_blank" rel="noopener noreferrer" class="kofi-btn" aria-label="Support HandleVault on Ko-fi">
+        <span aria-hidden="true">☕</span>
+        <span>Support on Ko-fi</span>
+      </a>
+      <div class="footer-meta">
+        <strong>HandleVault · accdial (No. 3)</strong> · Local-first (localStorage)
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function todayISO() {
+        const now = new Date();
+        return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      }
+
+      function parseISODate(isoStr) {
+        const parts = (isoStr || '').split('-').map(Number);
+        if (parts.length === 3 && !parts.some(Number.isNaN)) {
+          return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+        }
+        const fallback = new Date();
+        return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate(), 12, 0, 0, 0);
+      }
+
+      function toISODate(dateObj) {
+        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      }
+
+      function addDays(dateObj, days) {
+        const copy = new Date(dateObj.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function addDaysISO(isoStr, days) {
+        return toISODate(addDays(parseISODate(isoStr), days));
+      }
+
+      function formatShortDate(dateObj) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${months[dateObj.getMonth()]} ${dateObj.getDate()}`;
+      }
+
+      function formatExactDate(dateObj) {
+        const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${weekdays[dateObj.getDay()]}, ${months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+      }
+
+      function formatSignedDays(n) {
+        if (n > 0) return `+${n}d`;
+        if (n < 0) return `${n}d`;
+        return '0d';
+      }
+
+      const THEMES = [
+        { id: 'matcha_vault', name: 'Matcha Vault', fill: '#f3f6f1', stroke: '#4c6e44' },
+        { id: 'slate_pro', name: 'Slate Teal', fill: '#f4f6f9', stroke: '#0f766e' },
+        { id: 'navy_ops', name: 'Navy Ops', fill: '#f1f5f9', stroke: '#1d4ed8' },
+        { id: 'amber_ledger', name: 'Amber Ledger', fill: '#fafaf9', stroke: '#b45309' }
+      ];
+
+      const MODES = [
+        {
+          id: 'cutoff_close',
+          tabLabel: '01 Cut-Off / Close',
+          emoji: '🔒',
+          title: 'Cut-Off & Period Closing Pacer',
+          desc: 'Turn the dial to your Target Period Cut-Off / Closing Date',
+          stepLabel: '1 Day',
+          resetText: 'Close +10d',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 10),
+          profiles: [
+            {
+              id: 'monthly_close',
+              label: 'Monthly Close',
+              offsets: [-5, -2, 0, 3],
+              dialLabels: ['CUTOFF', 'POSTING', 'LOCK', 'RECON', 'ACCURE', 'CLOSE'],
+              tip: 'Lock sub-ledger cut-off early so late bills and accrual entries are posted cleanly before period close.'
+            },
+            {
+              id: 'quarterly_close',
+              label: 'Quarterly / YE',
+              offsets: [-10, -4, 0, 5],
+              dialLabels: ['CUTOFF', 'AUDIT', 'FREEZE', 'VARIANCE', 'ROLLUP', 'CLOSE'],
+              tip: 'For quarterly or year-end closes, give extra runway for schedule tie-outs and supporting workpapers.'
+            }
+          ],
+          defaultSub: 'monthly_close',
+          getTip: (sub) => (MODES[0].profiles.find((p) => p.id === sub) || MODES[0].profiles[0]).tip,
+          computeMilestones: (anchor, sub, bufferDays) => {
+            const closeDate = parseISODate(anchor);
+            const prof = MODES[0].profiles.find((p) => p.id === sub) || MODES[0].profiles[0];
+            const [a, b, c, d] = prof.offsets.map((x) => x + bufferDays);
+            const d0 = addDays(closeDate, a);
+            const d1 = addDays(closeDate, b);
+            const d2 = addDays(closeDate, c);
+            const d3 = addDays(closeDate, d);
+            return [
+              { shortTag: 'CUTOFF', icon: '📥', title: 'Transaction Cut-Off', value: formatShortDate(d0), exact: formatExactDate(d0), note: `${formatSignedDays(a)} · Cutoff invoices, receipts & AP/AR logs` },
+              { shortTag: 'ACCRUALS', icon: '🧾', title: 'Accruals & Adjustments', value: formatShortDate(d1), exact: formatExactDate(d1), note: `${formatSignedDays(b)} · Post unbilled expenses, deferrals & JEs` },
+              { shortTag: 'CLOSE', icon: '🔒', title: 'Period Closing Date', value: formatShortDate(d2), exact: formatExactDate(d2), note: `Buffer ${formatSignedDays(bufferDays)} · Freeze period postings & lock ledger` },
+              { shortTag: 'TIE-OUT', icon: '📊', title: 'Trial Balance Tie-Out', value: formatShortDate(d3), exact: formatExactDate(d3), note: `${formatSignedDays(d)} · Confirm zero unposted variances` }
+            ];
+          }
+        },
+        {
+          id: 'ledger_recon',
+          tabLabel: '02 Ledger Recon',
+          emoji: '⚖️',
+          title: 'Ledger Reconciliation Pacer',
+          desc: 'Turn the dial to your Target Reconciliation Completion Date',
+          stepLabel: '1 Day',
+          resetText: 'Recon +7d',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 7),
+          profiles: [
+            {
+              id: 'bank_subledger',
+              label: 'Bank & Subledger',
+              offsets: [-4, -2, 0, 2],
+              dialLabels: ['RECON', 'FEEDS', 'MATCH', 'EXCEPT', 'VERIFY', 'CLEAR'],
+              tip: 'Pull bank and payment gateway statements first so timing differences are spotted early.'
+            },
+            {
+              id: 'multi_entity',
+              label: 'Multi-Account',
+              offsets: [-7, -3, 0, 3],
+              dialLabels: ['RECON', 'STATEMENTS', 'CLEARING', 'ITEMS', 'APPROVE', 'BALANCED'],
+              tip: 'Clear inter-account and suspense items before final variance sign-off.'
+            }
+          ],
+          defaultSub: 'bank_subledger',
+          getTip: (sub) => (MODES[1].profiles.find((p) => p.id === sub) || MODES[1].profiles[0]).tip,
+          computeMilestones: (anchor, sub, bufferDays) => {
+            const reconDate = parseISODate(anchor);
+            const prof = MODES[1].profiles.find((p) => p.id === sub) || MODES[1].profiles[0];
+            const [a, b, c, d] = prof.offsets.map((x) => x + bufferDays);
+            const d0 = addDays(reconDate, a);
+            const d1 = addDays(reconDate, b);
+            const d2 = addDays(reconDate, c);
+            const d3 = addDays(reconDate, d);
+            return [
+              { shortTag: 'FEEDS', icon: '🏦', title: 'Statements & Subledgers', value: formatShortDate(d0), exact: formatExactDate(d0), note: `${formatSignedDays(a)} · Export bank, card & AP/AR feeds` },
+              { shortTag: 'MATCH', icon: '🔍', title: 'Entry Matching & Aging', value: formatShortDate(d1), exact: formatExactDate(d1), note: `${formatSignedDays(b)} · Match clearing items & flag breaks` },
+              { shortTag: 'RECON', icon: '⚖️', title: 'Reconciliation Target', value: formatShortDate(d2), exact: formatExactDate(d2), note: `Buffer ${formatSignedDays(bufferDays)} · Resolve reconciling items & balance` },
+              { shortTag: 'ARCHIVE', icon: '🗂️', title: 'Workpaper & Sign-Off', value: formatShortDate(d3), exact: formatExactDate(d3), note: `${formatSignedDays(d)} · Attach statements & file recon pack` }
+            ];
+          }
+        },
+        {
+          id: 'billing_tax_prep',
+          tabLabel: '03 Billing & Tax Prep',
+          emoji: '🧾',
+          title: 'Billing & Tax Preparation Pacer',
+          desc: 'Turn the dial to your Target Billing / Tax Filing Prep Date',
+          stepLabel: '1 Day',
+          resetText: 'Filing +14d',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 14),
+          profiles: [
+            {
+              id: 'billing_cycle',
+              label: 'Billing & VAT',
+              offsets: [-7, -3, 0, 2],
+              dialLabels: ['BILLING', 'RATES', 'DRAFTS', 'TAX-CHK', 'ISSUE', 'FILED'],
+              tip: 'Verify customer billing details, tax codes, and credit notes before generating final invoices or returns.'
+            },
+            {
+              id: 'tax_return_prep',
+              label: 'Tax Prep Pack',
+              offsets: [-14, -5, 0, 3],
+              dialLabels: ['TAXPREP', 'RECEIPTS', 'SCHEDULES', 'REVIEW', 'SUBMIT', 'ARCHIVED'],
+              tip: 'Keep deductible receipts, withholding proofs, and tax schedules organized ahead of filing.'
+            }
+          ],
+          defaultSub: 'billing_cycle',
+          getTip: (sub) => (MODES[2].profiles.find((p) => p.id === sub) || MODES[2].profiles[0]).tip,
+          computeMilestones: (anchor, sub, bufferDays) => {
+            const prepDate = parseISODate(anchor);
+            const prof = MODES[2].profiles.find((p) => p.id === sub) || MODES[2].profiles[0];
+            const [a, b, c, d] = prof.offsets.map((x) => x + bufferDays);
+            const d0 = addDays(prepDate, a);
+            const d1 = addDays(prepDate, b);
+            const d2 = addDays(prepDate, c);
+            const d3 = addDays(prepDate, d);
+            return [
+              { shortTag: 'SOURCE', icon: '🧾', title: 'Billing & Tax Source Pull', value: formatShortDate(d0), exact: formatExactDate(d0), note: `${formatSignedDays(a)} · Gather billable hours, sales & receipts` },
+              { shortTag: 'SCHEDULES', icon: '🧮', title: 'Schedules & Tax Check', value: formatShortDate(d1), exact: formatExactDate(d1), note: `${formatSignedDays(b)} · Validate tax codes, credits & totals` },
+              { shortTag: 'PREP DUE', icon: '📤', title: 'Billing / Tax Prep Target', value: formatShortDate(d2), exact: formatExactDate(d2), note: `Buffer ${formatSignedDays(bufferDays)} · Finalize invoices or return draft` },
+              { shortTag: 'PROOF', icon: '🛡️', title: 'Dispatch & Filing Proof', value: formatShortDate(d3), exact: formatExactDate(d3), note: `${formatSignedDays(d)} · Save confirmation & log due dates` }
+            ];
+          }
+        },
+        {
+          id: 'report_signoff',
+          tabLabel: '04 Report Sign-Off',
+          emoji: '✍️',
+          title: 'Financial Report Sign-Off Pacer',
+          desc: 'Turn the dial to your Target Report Sign-Off Date',
+          stepLabel: '1 Day',
+          resetText: 'Sign-Off +5d',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 5),
+          profiles: [
+            {
+              id: 'mgmt_pack',
+              label: 'Mgmt Pack',
+              offsets: [-3, -1, 0, 2],
+              dialLabels: ['SIGNOFF', 'DRAFT', 'NOTES', 'APPROVE', 'RELEASE', 'VAULT'],
+              tip: 'Circulate draft P&L, balance sheet, and cash summary with clear notes so sign-off stays fast.'
+            },
+            {
+              id: 'exec_board',
+              label: 'Exec / Audit Sign-Off',
+              offsets: [-6, -2, 0, 2],
+              dialLabels: ['SIGNOFF', 'COMPILE', 'CHECKS', 'REVIEW', 'RATIFY', 'LOCKED'],
+              tip: 'Include variance explanations and open-item status so reviewers can sign off with confidence.'
+            }
+          ],
+          defaultSub: 'mgmt_pack',
+          getTip: (sub) => (MODES[3].profiles.find((p) => p.id === sub) || MODES[3].profiles[0]).tip,
+          computeMilestones: (anchor, sub, bufferDays) => {
+            const signDate = parseISODate(anchor);
+            const prof = MODES[3].profiles.find((p) => p.id === sub) || MODES[3].profiles[0];
+            const [a, b, c, d] = prof.offsets.map((x) => x + bufferDays);
+            const d0 = addDays(signDate, a);
+            const d1 = addDays(signDate, b);
+            const d2 = addDays(signDate, c);
+            const d3 = addDays(signDate, d);
+            return [
+              { shortTag: 'DRAFT', icon: '📑', title: 'Statement & Pack Draft', value: formatShortDate(d0), exact: formatExactDate(d0), note: `${formatSignedDays(a)} · Compile P&L, balance & cash notes` },
+              { shortTag: 'REVIEW', icon: '🔎', title: 'Reviewer Walkthrough', value: formatShortDate(d1), exact: formatExactDate(d1), note: `${formatSignedDays(b)} · Address questions & check variances` },
+              { shortTag: 'SIGN-OFF', icon: '✍️', title: 'Report Sign-Off Date', value: formatShortDate(d2), exact: formatExactDate(d2), note: `Buffer ${formatSignedDays(bufferDays)} · Obtain formal approval & sign-off` },
+              { shortTag: 'PUBLISH', icon: '📌', title: 'Distribution & Vault Lock', value: formatShortDate(d3), exact: formatExactDate(d3), note: `${formatSignedDays(d)} · Share final report & archive version` }
+            ];
+          }
+        }
+      ];
+
+      const DEGREES_PER_STEP = 15;
+      const STORAGE_KEY = 'handlevault_accdial_no3_v1';
+
+      function buildDefaultState() {
+        const modeMap = {};
+        for (const mode of MODES) {
+          modeMap[mode.id] = {
+            anchor: mode.getDefaultAnchor(),
+            stepIndex: 0,
+            rotation: 0,
+            subOption: mode.defaultSub,
+            bufferDays: 0
+          };
+        }
+        return {
+          activeMode: 'cutoff_close',
+          theme: 'matcha_vault',
+          soundEnabled: true,
+          modes: modeMap
+        };
+      }
+
+      function loadState() {
+        const defaults = buildDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+
+          const state = {
+            activeMode: MODES.some((m) => m.id === parsed.activeMode) ? parsed.activeMode : defaults.activeMode,
+            theme: THEMES.some((t) => t.id === parsed.theme) ? parsed.theme : defaults.theme,
+            soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+            modes: {}
+          };
+
+          for (const mode of MODES) {
+            const saved = parsed.modes && parsed.modes[mode.id] ? parsed.modes[mode.id] : {};
+            const anchor = typeof saved.anchor === 'string' && saved.anchor.length > 0
+              ? saved.anchor
+              : mode.getDefaultAnchor();
+            const stepIndex = typeof saved.stepIndex === 'number' && Number.isFinite(saved.stepIndex)
+              ? saved.stepIndex
+              : 0;
+            const rotation = typeof saved.rotation === 'number' && Number.isFinite(saved.rotation)
+              ? saved.rotation
+              : stepIndex * DEGREES_PER_STEP;
+            const validSubs = mode.profiles.map((p) => p.id);
+            const subOption = validSubs.includes(saved.subOption) ? saved.subOption : mode.defaultSub;
+            const bufferDays = typeof saved.bufferDays === 'number' && Number.isFinite(saved.bufferDays)
+              ? Math.max(-7, Math.min(14, Math.round(saved.bufferDays)))
+              : 0;
+
+            state.modes[mode.id] = { anchor, stepIndex, rotation, subOption, bufferDays };
+          }
+          return state;
+        } catch (_err) {
+          return defaults;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (_err) {}
+      }
+
+      let appState = loadState();
+      let audioCtx = null;
+
+      function playDialTick(accented) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(accented ? 620 : 480, now);
+          osc.frequency.exponentialRampToValueAtTime(accented ? 240 : 190, now + 0.03);
+
+          const peak = accented ? 0.048 : 0.03;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (_err) {}
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundText = document.getElementById('soundText');
+      const themeDotsEl = document.getElementById('themeDots');
+      const modeTabsEl = document.getElementById('modeTabs');
+      const modeTitleIcon = document.getElementById('modeTitleIcon');
+      const modeTitleText = document.getElementById('modeTitleText');
+      const modeDesc = document.getElementById('modeDesc');
+      const subOptionsBox = document.getElementById('subOptionsBox');
+      const bufferSlider = document.getElementById('bufferSlider');
+      const bufferBadge = document.getElementById('bufferBadge');
+      const wheelPointer = document.getElementById('wheelPointer');
+      const wheelDisc = document.getElementById('wheelDisc');
+      const wheelMarks = document.getElementById('wheelMarks');
+      const wheelInnerRing = document.getElementById('wheelInnerRing');
+      const innerRingMarks = document.getElementById('innerRingMarks');
+      const wheelHubBtn = document.getElementById('wheelHubBtn');
+      const hubEmoji = document.getElementById('hubEmoji');
+      const hubReadout = document.getElementById('hubReadout');
+      const hubExactDate = document.getElementById('hubExactDate');
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      const prevStepLabel = document.getElementById('prevStepLabel');
+      const nextStepBtn = document.getElementById('nextStepBtn');
+      const nextStepLabel = document.getElementById('nextStepLabel');
+      const dateInput = document.getElementById('dateInput');
+      const resetAnchorBtn = document.getElementById('resetAnchorBtn');
+      const anchorBadge = document.getElementById('anchorBadge');
+      const milestonesGrid = document.getElementById('milestonesGrid');
+      const briefText = document.getElementById('briefText');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+      const tipEmoji = document.getElementById('tipEmoji');
+      const tipText = document.getElementById('tipText');
+
+      function getCurrentModeConfig() {
+        return MODES.find((m) => m.id === appState.activeMode) || MODES[0];
+      }
+
+      function getCurrentModeState() {
+        const mode = getCurrentModeConfig();
+        return appState.modes[mode.id];
+      }
+
+      function applyTheme(themeId) {
+        const valid = THEMES.some((t) => t.id === themeId) ? themeId : 'matcha_vault';
+        appState.theme = valid;
+        document.body.setAttribute('data-theme', valid);
+        saveState();
+        renderThemeDots();
+      }
+
+      function renderThemeDots() {
+        themeDotsEl.innerHTML = '';
+        for (const theme of THEMES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-dot' + (appState.theme === theme.id ? ' active' : '');
+          btn.title = theme.name;
+          btn.setAttribute('aria-label', `${theme.name} theme`);
+          btn.style.backgroundColor = theme.fill;
+          btn.style.border = `2px solid ${theme.stroke}`;
+          btn.addEventListener('click', () => {
+            applyTheme(theme.id);
+            playDialTick(true);
+          });
+          themeDotsEl.appendChild(btn);
+        }
+      }
+
+      function renderSoundButton() {
+        soundToggleBtn.setAttribute('aria-pressed', String(appState.soundEnabled));
+        soundIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+        soundText.textContent = appState.soundEnabled ? 'Soft Tick' : 'Muted';
+      }
+
+      function renderModeTabs() {
+        modeTabsEl.innerHTML = '';
+        for (const mode of MODES) {
+          const isActive = appState.activeMode === mode.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-tab' + (isActive ? ' active' : '');
+          btn.innerHTML = `<span aria-hidden="true">${mode.emoji}</span><span>${mode.tabLabel}</span>`;
+          btn.addEventListener('click', () => {
+            if (appState.activeMode !== mode.id) {
+              appState.activeMode = mode.id;
+              saveState();
+              playDialTick(true);
+              renderActiveWheelAndMilestones();
+              renderModeTabs();
+            }
+          });
+          modeTabsEl.appendChild(btn);
+        }
+      }
+
+      function renderWheelFace(activeProfile) {
+        const totalTicks = 24;
+        const labels = activeProfile ? activeProfile.dialLabels : ['CUTOFF', 'RECON', 'TAX', 'SIGNOFF', 'AUDIT', 'CLOSE'];
+        let svgMarkup = '';
+
+        for (let i = 0; i < totalTicks; i++) {
+          const angleDeg = i * DEGREES_PER_STEP;
+          const isMajor = i % 4 === 0;
+          const rad = ((angleDeg - 90) * Math.PI) / 180;
+          const rOuter = 164;
+          const rInner = isMajor ? 147 : 154;
+
+          const x1 = (170 + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (170 + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (170 + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (170 + rOuter * Math.sin(rad)).toFixed(2);
+
+          svgMarkup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'var(--tick-major)' : 'var(--tick-minor)'}" stroke-width="${isMajor ? '2.5' : '1.4'}" stroke-linecap="round" />`;
+
+          if (isMajor) {
+            const label = labels[i / 4] || '';
+            const rLabel = 128;
+            const lx = (170 + rLabel * Math.cos(rad)).toFixed(2);
+            const ly = (170 + rLabel * Math.sin(rad)).toFixed(2);
+            svgMarkup += `<text x="${lx}" y="${ly}" fill="var(--text-main)" font-size="8.2" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${angleDeg}, ${lx}, ${ly})" opacity="0.92">${label}</text>`;
+          }
+        }
+
+        wheelMarks.innerHTML = svgMarkup;
+      }
+
+      function renderInnerCheckpointRing(milestones, activeProfile) {
+        const ringTicks = 24;
+        const ringLabels = activeProfile ? activeProfile.dialLabels : ['CUTOFF', 'RECON', 'TAX', 'SIGNOFF', 'AUDIT', 'CLOSE'];
+        let ringSvg = '';
+
+        for (let i = 0; i < ringTicks; i++) {
+          const deg = i * DEGREES_PER_STEP;
+          const isMajor = i % 4 === 0;
+          const rad = ((deg - 90) * Math.PI) / 180;
+          const rOuter = 114;
+          const rInner = isMajor ? 102 : 108;
+          const x1 = (120 + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (120 + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (120 + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (120 + rOuter * Math.sin(rad)).toFixed(2);
+          ringSvg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'var(--accent)' : 'var(--tick-minor)'}" stroke-width="${isMajor ? '2' : '1.1'}" stroke-linecap="round" opacity="${isMajor ? '0.85' : '0.65'}" />`;
+          if (isMajor) {
+            const lText = ringLabels[i / 4] || '';
+            const rTag = 92;
+            const lx = (120 + rTag * Math.cos(rad)).toFixed(2);
+            const ly = (120 + rTag * Math.sin(rad)).toFixed(2);
+            ringSvg += `<text x="${lx}" y="${ly}" fill="var(--text-muted)" font-size="6.0" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg}, ${lx}, ${ly})">${lText}</text>`;
+          }
+        }
+
+        const angles = [-62, -21, 21, 62];
+        milestones.slice(0, 4).forEach((m, idx) => {
+          const deg = angles[idx] || 0;
+          const rad = ((deg - 90) * Math.PI) / 180;
+          const rText = 69;
+          const tx = (120 + rText * Math.cos(rad)).toFixed(2);
+          const ty = (120 + rText * Math.sin(rad)).toFixed(2);
+          ringSvg += `
+            <g transform="translate(${tx}, ${ty})">
+              <text x="0" y="-4.5" fill="var(--text-muted)" font-size="6.2" font-weight="800" text-anchor="middle" dominant-baseline="middle">${m.shortTag || ''}</text>
+              <text x="0" y="5.5" fill="var(--accent)" font-size="7.6" font-weight="800" text-anchor="middle" dominant-baseline="middle">${m.value}</text>
+            </g>
+          `;
+        });
+
+        innerRingMarks.innerHTML = ringSvg;
+      }
+
+      function pulsePointer() {
+        wheelPointer.classList.remove('nudge');
+        void wheelPointer.offsetWidth;
+        wheelPointer.classList.add('nudge');
+        setTimeout(() => wheelPointer.classList.remove('nudge'), 140);
+      }
+
+      function bounceHub() {
+        wheelHubBtn.classList.remove('bouncing');
+        void wheelHubBtn.offsetWidth;
+        wheelHubBtn.classList.add('bouncing');
+        setTimeout(() => wheelHubBtn.classList.remove('bouncing'), 370);
+      }
+
+      function buildBriefString(mode, mState, milestones) {
+        const prof = mode.profiles.find((p) => p.id === mState.subOption) || mode.profiles[0];
+        const lines = [
+          `[accdial · No. 3 Accounting & Finance · ${mode.title} · ${prof ? prof.label : mState.subOption}]`,
+          `Anchor: ${mState.anchor} | Buffer: ${formatSignedDays(mState.bufferDays)}`,
+          ...milestones.map((m) => `- ${m.title}: ${m.value} (${m.exact})`)
+        ];
+        return lines.join('\n');
+      }
+
+      function renderActiveWheelAndMilestones() {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+        const activeProfile = mode.profiles.find((p) => p.id === mState.subOption) || mode.profiles[0];
+
+        modeTitleIcon.textContent = mode.emoji;
+        modeTitleText.textContent = mode.title;
+        modeDesc.textContent = mode.desc;
+
+        subOptionsBox.innerHTML = '';
+        for (const prof of mode.profiles) {
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          optBtn.className = 'sub-opt-btn' + (mState.subOption === prof.id ? ' active' : '');
+          optBtn.textContent = prof.label;
+          optBtn.addEventListener('click', () => {
+            mState.subOption = prof.id;
+            saveState();
+            playDialTick(true);
+            renderActiveWheelAndMilestones();
+          });
+          subOptionsBox.appendChild(optBtn);
+        }
+
+        bufferSlider.value = String(mState.bufferDays);
+        bufferBadge.textContent = `${formatSignedDays(mState.bufferDays)} buffer`;
+
+        renderWheelFace(activeProfile);
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        const parsedAnchor = parseISODate(mState.anchor);
+        const shortAnchor = formatShortDate(parsedAnchor);
+        const exactAnchor = toISODate(parsedAnchor);
+
+        hubEmoji.textContent = mode.emoji;
+        hubReadout.textContent = shortAnchor;
+        hubExactDate.textContent = exactAnchor;
+        anchorBadge.textContent = `Anchor: ${shortAnchor} · ${exactAnchor} (${formatSignedDays(mState.bufferDays)})`;
+
+        prevStepLabel.textContent = `-${mode.stepLabel}`;
+        nextStepLabel.textContent = `+${mode.stepLabel}`;
+        resetAnchorBtn.textContent = mode.resetText;
+        dateInput.value = mState.anchor;
+
+        const milestones = mode.computeMilestones(mState.anchor, mState.subOption, mState.bufferDays);
+        renderInnerCheckpointRing(milestones, activeProfile);
+
+        milestonesGrid.innerHTML = '';
+        for (const item of milestones) {
+          const card = document.createElement('div');
+          card.className = 'surface-card milestone-card';
+          card.innerHTML = `
+            <div class="milestone-top">
+              <span aria-hidden="true">${item.icon}</span>
+              <span>${item.title}</span>
+            </div>
+            <div class="milestone-value">${item.value}</div>
+            <div class="milestone-exact">${item.exact}</div>
+            <p class="milestone-note">${item.note}</p>
+          `;
+          milestonesGrid.appendChild(card);
+        }
+
+        briefText.textContent = buildBriefString(mode, mState, milestones);
+        tipEmoji.textContent = mode.emoji;
+        tipText.textContent = mode.getTip(mState.subOption);
+      }
+
+      function renderAll() {
+        applyTheme(appState.theme);
+        renderSoundButton();
+        renderModeTabs();
+        renderActiveWheelAndMilestones();
+      }
+
+      function applyStepDelta(deltaSteps, accented) {
+        if (!deltaSteps) return;
+        const mState = getCurrentModeState();
+        mState.stepIndex += deltaSteps;
+        mState.anchor = addDaysISO(mState.anchor, deltaSteps);
+        saveState();
+        playDialTick(Boolean(accented));
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      }
+
+      let dragState = {
+        active: false,
+        pointerId: null,
+        lastAngle: 0,
+        remainderDeg: 0
+      };
+
+      function getPointerAngleDeg(clientX, clientY) {
+        const rect = wheelDisc.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      function startWheelDrag(e) {
+        if (dragState.active) return;
+        dragState.active = true;
+        dragState.pointerId = e.pointerId;
+        dragState.lastAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        dragState.remainderDeg = 0;
+
+        wheelDisc.classList.remove('snapping');
+        try {
+          wheelDisc.setPointerCapture(e.pointerId);
+        } catch (_err) {}
+      }
+
+      function moveWheelDrag(e) {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+
+        const currentAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        let deltaDeg = currentAngle - dragState.lastAngle;
+
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+
+        dragState.lastAngle = currentAngle;
+
+        const mState = getCurrentModeState();
+        mState.rotation += deltaDeg;
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        dragState.remainderDeg += deltaDeg;
+        if (Math.abs(dragState.remainderDeg) >= DEGREES_PER_STEP) {
+          const steps = Math.trunc(dragState.remainderDeg / DEGREES_PER_STEP);
+          dragState.remainderDeg -= steps * DEGREES_PER_STEP;
+          applyStepDelta(steps, false);
+        }
+      }
+
+      function finishWheelDrag(e) {
+        if (!dragState.active) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== dragState.pointerId) return;
+
+        const releasedId = dragState.pointerId;
+        dragState.active = false;
+        dragState.pointerId = null;
+        dragState.remainderDeg = 0;
+
+        try {
+          if (releasedId !== undefined && releasedId !== null) {
+            wheelDisc.releasePointerCapture(releasedId);
+          }
+        } catch (_err) {}
+
+        const mState = getCurrentModeState();
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+        saveState();
+      }
+
+      let innerDragState = {
+        active: false,
+        pointerId: null,
+        lastAngle: 0,
+        remainderDeg: 0,
+        rotation: 0
+      };
+
+      function getInnerPointerAngleDeg(clientX, clientY) {
+        const rect = wheelInnerRing.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      wheelInnerRing.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        if (innerDragState.active) return;
+        innerDragState.active = true;
+        innerDragState.pointerId = e.pointerId;
+        innerDragState.lastAngle = getInnerPointerAngleDeg(e.clientX, e.clientY);
+        innerDragState.remainderDeg = 0;
+        try { wheelInnerRing.setPointerCapture(e.pointerId); } catch (_err) {}
+      });
+
+      wheelInnerRing.addEventListener('pointermove', (e) => {
+        if (!innerDragState.active || e.pointerId !== innerDragState.pointerId) return;
+        const currentAngle = getInnerPointerAngleDeg(e.clientX, e.clientY);
+        let deltaDeg = currentAngle - innerDragState.lastAngle;
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+        innerDragState.lastAngle = currentAngle;
+        innerDragState.rotation += deltaDeg;
+        wheelInnerRing.style.transform = `translate(-50%, -50%) rotate(${innerDragState.rotation}deg)`;
+
+        innerDragState.remainderDeg += deltaDeg;
+        if (Math.abs(innerDragState.remainderDeg) >= DEGREES_PER_STEP) {
+          const steps = Math.trunc(innerDragState.remainderDeg / DEGREES_PER_STEP);
+          innerDragState.remainderDeg -= steps * DEGREES_PER_STEP;
+          const mState = getCurrentModeState();
+          mState.bufferDays = Math.max(-7, Math.min(14, mState.bufferDays + steps));
+          saveState();
+          playDialTick(false);
+          pulsePointer();
+          renderActiveWheelAndMilestones();
+        }
+      });
+
+      function finishInnerDrag(e) {
+        if (!innerDragState.active) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== innerDragState.pointerId) return;
+        const releasedId = innerDragState.pointerId;
+        innerDragState.active = false;
+        innerDragState.pointerId = null;
+        innerDragState.remainderDeg = 0;
+        try { if (releasedId !== undefined && releasedId !== null) wheelInnerRing.releasePointerCapture(releasedId); } catch (_err) {}
+        innerDragState.rotation = Math.round(innerDragState.rotation / DEGREES_PER_STEP) * DEGREES_PER_STEP;
+        wheelInnerRing.style.transform = `translate(-50%, -50%) rotate(${innerDragState.rotation}deg)`;
+      }
+
+      wheelInnerRing.addEventListener('pointerup', finishInnerDrag);
+      wheelInnerRing.addEventListener('pointercancel', finishInnerDrag);
+      window.addEventListener('pointerup', finishInnerDrag);
+
+      wheelDisc.addEventListener('pointerdown', startWheelDrag);
+      wheelDisc.addEventListener('pointermove', moveWheelDrag);
+      wheelDisc.addEventListener('pointerup', finishWheelDrag);
+      wheelDisc.addEventListener('pointercancel', finishWheelDrag);
+      window.addEventListener('pointerup', finishWheelDrag);
+
+      wheelDisc.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(1, false);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(-1, false);
+        }
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        renderSoundButton();
+        if (appState.soundEnabled) {
+          playDialTick(true);
+        }
+      });
+
+      wheelHubBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        bounceHub();
+        applyStepDelta(1, true);
+      });
+
+      prevStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(-1, false);
+      });
+
+      nextStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(1, false);
+      });
+
+      bufferSlider.addEventListener('input', (e) => {
+        const mState = getCurrentModeState();
+        mState.bufferDays = Number(e.target.value) || 0;
+        saveState();
+        playDialTick(false);
+        renderActiveWheelAndMilestones();
+      });
+
+      dateInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mState = getCurrentModeState();
+        const prevDate = parseISODate(mState.anchor);
+        const nextDate = parseISODate(e.target.value);
+        const diffDays = Math.round((nextDate - prevDate) / 86400000);
+
+        mState.anchor = e.target.value;
+        mState.stepIndex += diffDays;
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playDialTick(true);
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      });
+
+      resetAnchorBtn.addEventListener('click', () => {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+
+        mState.anchor = mode.getDefaultAnchor();
+        mState.stepIndex = 0;
+        mState.rotation = 0;
+        mState.bufferDays = 0;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playDialTick(true);
+        pulsePointer();
+        bounceHub();
+        renderActiveWheelAndMilestones();
+      });
+
+      copyBriefBtn.addEventListener('click', () => {
+        const text = briefText.textContent || '';
+        const finishFeedback = () => {
+          const orig = copyBriefBtn.textContent;
+          copyBriefBtn.textContent = 'Copied!';
+          playDialTick(true);
+          setTimeout(() => {
+            copyBriefBtn.textContent = orig;
+          }, 1400);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finishFeedback).catch(() => {
+            finishFeedback();
+          });
+        } else {
+          finishFeedback();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
