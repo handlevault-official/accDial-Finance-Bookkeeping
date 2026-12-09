@@ -6,12 +6,12 @@
 
 **Local-first double-wheel pacing dial for period cut-off & closing dates, ledger reconciliation, billing/tax preparation, and financial report sign-off.**
 
-[![Open Live View](https://img.shields.io/badge/Open_Live_View-Launch_accdial-4c6e44?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ais-pre-ungt62wgie6ut2qjvloap2-862312605417.asia-southeast1.run.app)
+[![Open Live View](https://img.shields.io/badge/Open_Live_View-GitHub_Pages-4c6e44?style=for-the-badge&logo=github&logoColor=white)](https://handlevault-official.github.io/accdial/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3f623a?style=for-the-badge)](./LICENSE)
 [![Storage: Local-First](https://img.shields.io/badge/Storage-localStorage_Only-0f766e?style=for-the-badge)](#local-first-persistence--privacy)
 [![Runtime: Node.js](https://img.shields.io/badge/Runtime-Node.js_22_/_Static_HTML-1d4ed8?style=for-the-badge)](#quick-start-bash)
 
-[Open Live View](https://ais-pre-ungt62wgie6ut2qjvloap2-862312605417.asia-southeast1.run.app) · [Features](#features) · [Pacing Modes](#pacing-modes--profiles) · [Themes](#surface-tone-themes) · [Quick Start (Bash)](#quick-start-bash) · [License](./LICENSE)
+[Open Live View](https://handlevault-official.github.io/accdial/) · [Features](#features) · [Pacing Modes](#pacing-modes--profiles) · [Themes](#surface-tone-themes) · [Quick Start (Bash)](#quick-start-bash) · [License](./LICENSE)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## Live View
 
-- **Open Live View (Hosted)**: [https://ais-pre-ungt62wgie6ut2qjvloap2-862312605417.asia-southeast1.run.app](https://ais-pre-ungt62wgie6ut2qjvloap2-862312605417.asia-southeast1.run.app)
+- **Open Live View (GitHub Pages)**: [https://handlevault-official.github.io/accdial/](https://handlevault-official.github.io/accdial/)
 - **Local Development Server**: `http://localhost:3000` (after running `npm run dev`)
 - **Zero-Server Option**: Open `index.html` directly in any modern browser.
 
